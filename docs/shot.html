@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cursor-usage</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      background: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        "Helvetica Neue", sans-serif;
+      color: #1d1d1f;
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage { padding: 72px 80px 88px; }
+    .window {
+      width: 980px;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.04),
+        0 24px 48px rgba(0, 0, 0, 0.08),
+        0 64px 120px rgba(0, 0, 0, 0.06);
+    }
+    .chrome {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      background: #fafafa;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ff5f57; }
+    .dots i:nth-child(2) { background: #febc2e; }
+    .dots i:nth-child(3) { background: #28c840; }
+    .chrome b {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #86868b;
+      letter-spacing: -0.01em;
+      margin-right: 50px;
+    }
+    .body { padding: 36px 44px 40px; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .sub {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: #86868b;
+      letter-spacing: -0.011em;
+    }
+    .seg {
+      display: flex;
+      background: #f5f5f7;
+      border-radius: 9px;
+      padding: 2px;
+    }
+    .seg button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #1d1d1f;
+      font: 600 13px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 6px 14px;
+      border-radius: 7px;
+      cursor: default;
+    }
+    .seg button.on {
+      background: #fff;
+      box-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 32px 0 28px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .stat { padding: 18px 16px 18px 0; }
+    .stat + .stat { padding-left: 20px; border-left: 1px solid rgba(0, 0, 0, 0.06); }
+    .stat b {
+      display: block;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #86868b;
+      letter-spacing: -0.01em;
+    }
+    .bars { display: grid; gap: 16px; }
+    .bar-lab {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #6e6e73;
+      margin-bottom: 7px;
+      letter-spacing: -0.01em;
+    }
+    .bar {
+      height: 5px;
+      background: #e8e8ed;
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .bar i { display: block; height: 100%; border-radius: 100px; }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 36px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    h2 {
+      margin: 0 0 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #86868b;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .donut-row { display: flex; align-items: center; gap: 22px; }
+    .donut {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: 0 0 132px;
+      position: relative;
+    }
+    .donut::after {
+      content: "";
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .donut div { position: relative; z-index: 1; text-align: center; }
+    .donut b { font-size: 15px; letter-spacing: -0.02em; }
+    .donut small { display: block; font-size: 11px; color: #86868b; }
+    .legend { display: grid; gap: 10px; font-size: 13px; letter-spacing: -0.01em; }
+    .legend div { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; }
+    .muted { color: #86868b; }
+    .task { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin: 0 0 12px; }
+    .task:last-child { margin: 0; }
+    .task .name { font-size: 13px; letter-spacing: -0.01em; }
+    .task .amt { font-size: 13px; font-weight: 600; letter-spacing: -0.02em; }
+    .track { height: 4px; background: #e8e8ed; border-radius: 100px; overflow: hidden; margin-top: 6px; }
+    .track i { display: block; height: 100%; border-radius: 100px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="window">
+      <div class="chrome">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <b>cursor-usage</b>
+      </div>
+      <div class="body">
+        <div class="top">
+          <div>
+            <h1 id="title">Usage, this cycle.</h1>
+            <p class="sub" id="sub">17 Aug – 24 Aug · Ultra · sample data</p>
+          </div>
+          <div class="seg">
+            <button id="en" class="on" type="button">EN</button>
+            <button id="zh" type="button">中文</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>$412.40</b><span id="s1">List price</span></div>
+          <div class="stat"><b>$281.10</b><span id="s2">Cursor Auto</span></div>
+          <div class="stat"><b>$131.30</b><span id="s3">Third-party API</span></div>
+          <div class="stat"><b>$0</b><span id="s4">Stripe overage</span></div>
+        </div>
+
+        <div class="bars">
+          <div>
+            <div class="bar-lab"><span id="t1">Total</span><span>17.6% · 82.4% left</span></div>
+            <div class="bar"><i style="width:17.6%;background:#0071e3"></i></div>
+          </div>
+          <div>
+            <div class="bar-lab"><span id="t2">Auto</span><span>10.1% · 89.9% left</span></div>
+            <div class="bar"><i style="width:10.1%;background:#30b0c7"></i></div>
+          </div>
+          <div>
+            <div class="bar-lab"><span id="t3">API</span><span>47.6% · 52.4% left</span></div>
+            <div class="bar"><i style="width:47.6%;background:#ff9f0a"></i></div>
+          </div>
+        </div>
+
+        <div class="split">
+          <div>
+            <h2 id="h1">By pool</h2>
+            <div class="donut-row">
+              <div class="donut" style="background:conic-gradient(#30b0c7 0 68%, #0071e3 68% 100%)">
+                <div><b>$412</b><small>Total</small></div>
+              </div>
+              <div class="legend">
+                <div><i class="dot" style="background:#30b0c7"></i> Auto <span class="muted">$281</span></div>
+                <div><i class="dot" style="background:#0071e3"></i> API <span class="muted">$131</span></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 id="h2">Top tasks</h2>
+            <div class="task">
+              <div>
+                <div class="name">Auth session rewrite</div>
+                <div class="track"><i style="width:100%;background:#0071e3"></i></div>
+              </div>
+              <div class="amt">$94</div>
+            </div>
+            <div class="task">
+              <div>
+                <div class="name">Daily market brief</div>
+                <div class="track"><i style="width:78%;background:#30b0c7"></i></div>
+              </div>
+              <div class="amt">$73</div>
+            </div>
+            <div class="task">
+              <div>
+                <div class="name">Proof assistant spike</div>
+                <div class="track"><i style="width:61%;background:#bf5af2"></i></div>
+              </div>
+              <div class="amt">$57</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+const COPY = {
+  en: {
+    title: "Usage, this cycle.",
+    sub: "17 Aug – 24 Aug · Ultra · sample data",
+    s1: "List price", s2: "Cursor Auto", s3: "Third-party API", s4: "Stripe overage",
+    t1: "Total", t2: "Auto", t3: "API",
+    h1: "By pool", h2: "Top tasks",
+  },
+  zh: {
+    title: "本账期用量。",
+    sub: "8 月 17 日 – 24 日 · Ultra · 示例数据",
+    s1: "用量标价", s2: "Cursor Auto", s3: "第三方 API", s4: "Stripe 超额",
+    t1: "合计", t2: "Auto", t3: "API",
+    h1: "按池", h2: "最贵的任务",
+  },
+};
+function apply(lang) {
+  const t = COPY[lang];
+  title.textContent = t.title;
+  sub.textContent = t.sub;
+  s1.textContent = t.s1; s2.textContent = t.s2; s3.textContent = t.s3; s4.textContent = t.s4;
+  t1.textContent = t.t1; t2.textContent = t.t2; t3.textContent = t.t3;
+  h1.textContent = t.h1; h2.textContent = t.h2;
+  en.className = lang === "en" ? "on" : "";
+  zh.className = lang === "zh" ? "on" : "";
+  document.documentElement.lang = lang;
+}
+const lang = new URLSearchParams(location.search).get("lang") === "zh" ? "zh" : "en";
+apply(lang);
+</script>
+</body>
+</html>

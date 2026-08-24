@@ -10,11 +10,14 @@ It answers three different questions without mixing them up:
 
 The canvas report defaults to **English** and has an **EN | 中文** toggle.
 
-![Quota bars, list-price stats, and language toggle](docs/screenshots/report-en.png)
+<p align="center">
+  <img src="docs/screenshots/report-en.png" alt="cursor-usage report in English" width="920" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/report-zh.png" alt="Same report in Chinese" width="920" />
+</p>
 
-<p align="center"><img src="docs/screenshots/report-zh.png" width="640" alt="Same report switched to Chinese" /></p>
-
-Sample screenshots use synthetic chats (`Auth session rewrite`, `Daily market brief`). They are not a live account.
+Sample shots use synthetic chats. They are not a live account.
 
 ## Install
 
@@ -74,7 +77,7 @@ The agent writes `~/.cursor/projects/<workspace>/canvases/cursor-usage.canvas.ts
 - Language toggle via `useCanvasState("lang", "en")`
 - Chat titles stay in their original language
 
-Interactive HTML mock (same layout, sample data): [docs/preview.html](docs/preview.html)
+Interactive mock: [docs/preview.html](docs/preview.html). Product shots are composed in [docs/shot.html](docs/shot.html).
 
 ## Privacy
 
