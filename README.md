@@ -27,6 +27,12 @@ Three stills, sample data. Quota bars match Settings. Stacked bars split each ch
 Copy or clone this folder to the shared skills root, then link every runtime at it:
 
 ```bash
+npx skills add chocolatemale/cursor-usage
+```
+
+Or clone once and link every runtime:
+
+```bash
 git clone https://github.com/chocolatemale/cursor-usage.git ~/.agents/skills/cursor-usage
 ln -sfn ~/.agents/skills/cursor-usage ~/.cursor/skills/cursor-usage
 ln -sfn ~/.agents/skills/cursor-usage ~/.claude/skills/cursor-usage
