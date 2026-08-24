@@ -11,13 +11,13 @@ It answers three different questions without mixing them up:
 The canvas report defaults to **English** and has an **EN | 中文** toggle.
 
 <p align="center">
-  <img src="docs/screenshots/report-en.png" alt="cursor-usage report in English" width="920" />
+  <img src="docs/screenshots/report-en.png" alt="Stacked list price by chat and model" width="920" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/report-zh.png" alt="Same report in Chinese" width="920" />
+  <img src="docs/screenshots/report-zh.png" alt="Per-model table and product split" width="920" />
 </p>
 
-Sample shots use synthetic chats. They are not a live account.
+First shot: each chat stacked by model, with a hover on one segment. Second: Auto/API model table plus IDE / Grok Bot / Cloud. Sample data.
 
 ## Install
 
@@ -77,7 +77,7 @@ The agent writes `~/.cursor/projects/<workspace>/canvases/cursor-usage.canvas.ts
 - Language toggle via `useCanvasState("lang", "en")`
 - Chat titles stay in their original language
 
-Interactive mock: [docs/preview.html](docs/preview.html). Product shots are composed in [docs/shot.html](docs/shot.html).
+Interactive mock: [docs/preview.html](docs/preview.html). Product shots: [docs/shot.html](docs/shot.html) (stacked chats) and [docs/shot-models.html](docs/shot-models.html) (model table + product split).
 
 ## Privacy
 
