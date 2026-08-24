@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cursor-usage report preview</title>
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --ink: #1b1b18;
+      --muted: #6b6b64;
+      --line: #e4e4de;
+      --card: #fff;
+      --auto: #2a9a8a;
+      --api: #c06028;
+      --ide: #c06028;
+      --grok: #c04848;
+      --cloud: #888899;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 28px 24px 48px; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    h1 { font-size: 22px; font-weight: 650; margin: 0 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 18px; }
+    .lang { display: flex; gap: 6px; }
+    .lang button {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 4px 10px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .lang button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 20px; }
+    .stat { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; }
+    .stat b { display: block; font-size: 20px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .bar-wrap { margin: 10px 0 14px; }
+    .bar-lab { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .bar { height: 8px; background: #ecece7; }
+    .bar i { display: block; height: 100%; }
+    .note { background: #eef3f8; border: 1px solid #d5e0ea; padding: 10px 12px; margin: 16px 0 22px; font-size: 13px; }
+    h2 { font-size: 16px; margin: 28px 0 8px; }
+    .caption { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+    .row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; }
+    .donut { width: 180px; height: 180px; border-radius: 50%;
+      display: grid; place-items: center; position: relative; }
+    .donut::after {
+      content: "";
+      width: 96px; height: 96px; border-radius: 50%; background: var(--bg);
+      position: absolute;
+    }
+    .donut b, .donut small { position: relative; z-index: 1; text-align: center; }
+    .donut small { display: block; color: var(--muted); font-weight: 400; }
+    .legend div { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; }
+    .dot { width: 8px; height: 8px; flex: 0 0 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 550; }
+    td.r, th.r { text-align: right; }
+    .stack { display: grid; grid-template-columns: 18px 150px 1fr 56px; gap: 8px; align-items: center; margin: 7px 0; }
+    .stack .track { height: 14px; display: flex; min-width: 4px; }
+    .stack .track span { display: block; height: 100%; }
+    .ico { width: 12px; height: 12px; border: 1.2px solid currentColor; }
+    .ico.bot { border-radius: 2px; }
+    .ico.cloud { border: 0; box-shadow: inset 0 0 0 1.2px currentColor; border-radius: 6px 6px 3px 3px; }
+    .src { font-size: 11px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1 id="title">Cursor usage this cycle</h1>
+      <p class="sub" id="sub">Event window 17 Aug – 24 Aug · Ultra resets 16 Sep · sample data, not a live account</p>
+    </div>
+    <div class="lang">
+      <button id="en" class="on" type="button">EN</button>
+      <button id="zh" type="button">中文</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>$412.40</b><span id="s1">Event list price</span></div>
+    <div class="stat"><b>$281.10</b><span id="s2">Cursor Auto / first-party</span></div>
+    <div class="stat"><b>$131.30</b><span id="s3">Third-party API</span></div>
+    <div class="stat"><b>$0</b><span id="s4">Stripe overage (on-demand off)</span></div>
+  </div>
+
+  <div class="bar-wrap">
+    <div class="bar-lab"><span id="t1">Total usage 17.6% used</span><span>82.4% left</span></div>
+    <div class="bar"><i style="width:17.6%;background:#3b6fd9"></i></div>
+  </div>
+  <div class="bar-wrap">
+    <div class="bar-lab"><span id="t2">Auto usage 10.1% used</span><span>89.9% left</span></div>
+    <div class="bar"><i style="width:10.1%;background:var(--auto)"></i></div>
+  </div>
+  <div class="bar-wrap">
+    <div class="bar-lab"><span id="t3">API usage 47.6% used · Limit in ~8d</span><span>52.4% left</span></div>
+    <div class="bar"><i style="width:47.6%;background:var(--api)"></i></div>
+  </div>
+
+  <div class="note" id="note">
+    $412.40 is chargedCents list price, not the Stripe invoice. This month’s card charge is the Ultra fee. Quota bars use *PercentUsed (same as OpenUsage).
+  </div>
+
+  <h2 id="h-pool">List price by pool</h2>
+  <p class="caption" id="c-pool">Auto = Cursor Models. API = Other Models. Grok Bot requests are Grok, so they sit in Auto.</p>
+  <div class="row">
+    <div class="donut" style="background:conic-gradient(#2a9a8a 0 68%, #3b82c4 68% 100%)">
+      <div><b>$412.40</b><small>Total</small></div>
+    </div>
+    <div class="legend">
+      <div><i class="dot" style="background:#2a9a8a"></i> Cursor Auto $281.10 · 68%</div>
+      <div><i class="dot" style="background:#3b82c4"></i> Third-party API $131.30 · 32%</div>
+    </div>
+  </div>
+
+  <h2 id="h-top">Top tasks by list price</h2>
+  <p class="caption" id="c-top">Y: task. X: list price (USD). Icons: IDE / Grok Bot / Cloud Agent.</p>
+  <div class="stack"><i class="ico" style="color:var(--ide)"></i><span>Auth session rewrite</span><div class="track" style="width:100%"><span style="width:76%;background:#3b6fd9"></span><span style="width:24%;background:var(--api)"></span></div><b>$94.20</b></div>
+  <div class="stack"><i class="ico bot" style="color:var(--grok)"></i><span>Daily market brief</span><div class="track" style="width:78%"><span style="width:100%;background:#2a9a8a"></span></div><b>$73.10</b></div>
+  <div class="stack"><i class="ico" style="color:var(--ide)"></i><span>Proof assistant spike</span><div class="track" style="width:61%"><span style="width:100%;background:#7c5cbf"></span></div><b>$57.40</b></div>
+  <div class="stack"><i class="ico bot" style="color:var(--grok)"></i><span>Repo triage bot</span><div class="track" style="width:48%"><span style="width:100%;background:#2a9a8a"></span></div><b>$45.00</b></div>
+  <div class="stack"><i class="ico cloud" style="color:var(--cloud)"></i><span>Publish research page</span><div class="track" style="width:18%"><span style="width:100%;background:#2a9a8a"></span></div><b>$16.80</b></div>
+
+  <h2 id="h-prod">List price by product</h2>
+  <div class="row">
+    <div class="donut" style="background:conic-gradient(var(--ide) 0 52%, var(--grok) 52% 97.4%, var(--cloud) 97.4% 100%)">
+      <div><b>$412.40</b><small>Total</small></div>
+    </div>
+    <div class="legend">
+      <div><i class="dot" style="background:var(--ide)"></i> Cursor IDE $214.40 · 52%</div>
+      <div><i class="dot" style="background:var(--grok)"></i> Grok Bot $181.20 · 44%</div>
+      <div><i class="dot" style="background:var(--cloud)"></i> Cloud Agent $16.80 · 4%</div>
+    </div>
+  </div>
+
+  <h2 id="h-tbl">Models</h2>
+  <table>
+    <thead><tr><th id="th1">Pool</th><th id="th2">Model</th><th class="r" id="th3">List price</th><th class="r" id="th4">Requests</th></tr></thead>
+    <tbody>
+      <tr><td>Auto</td><td>Grok 4.6 High Fast</td><td class="r">$188.40</td><td class="r">2104</td></tr>
+      <tr><td>API</td><td>Claude Fable Max</td><td class="r">$102.10</td><td class="r">18</td></tr>
+      <tr><td>Auto</td><td>Grok 4.6 Extra High Fast</td><td class="r">$92.70</td><td class="r">77</td></tr>
+      <tr><td>API</td><td>Claude Opus High Fast</td><td class="r">$29.20</td><td class="r">9</td></tr>
+    </tbody>
+  </table>
+  <p class="caption" id="src">Source: cursor.com dashboard usage events · sample dataset</p>
+</main>
+<script>
+const COPY = {
+  en: {
+    title: "Cursor usage this cycle",
+    sub: "Event window 17 Aug – 24 Aug · Ultra resets 16 Sep · sample data, not a live account",
+    s1: "Event list price", s2: "Cursor Auto / first-party", s3: "Third-party API",
+    s4: "Stripe overage (on-demand off)",
+    t1: "Total usage 17.6% used", t2: "Auto usage 10.1% used",
+    t3: "API usage 47.6% used · Limit in ~8d",
+    note: "$412.40 is chargedCents list price, not the Stripe invoice. This month’s card charge is the Ultra fee. Quota bars use *PercentUsed (same as OpenUsage).",
+    hp: "List price by pool", cp: "Auto = Cursor Models. API = Other Models. Grok Bot requests are Grok, so they sit in Auto.",
+    ht: "Top tasks by list price", ct: "Y: task. X: list price (USD). Icons: IDE / Grok Bot / Cloud Agent.",
+    hpr: "List price by product", htbl: "Models",
+    th1: "Pool", th2: "Model", th3: "List price", th4: "Requests",
+    src: "Source: cursor.com dashboard usage events · sample dataset",
+  },
+  zh: {
+    title: "本账期 Cursor 用量",
+    sub: "事件窗口 8/17–8/24 · Ultra 9/16 重置 · 示例数据，不是真实账号",
+    s1: "事件用量标价", s2: "Cursor Auto / 自家模型", s3: "第三方 API",
+    s4: "Stripe 超额（on-demand 关）",
+    t1: "Total 已用 17.6%", t2: "Auto 已用 10.1%",
+    t3: "API 已用 47.6% · 约 8 天后到上限",
+    note: "$412.40 是 chargedCents 标价，不是信用卡账单。这个月卡上只扣 Ultra 月费。额度条用 *PercentUsed，和 OpenUsage 同一套。",
+    hp: "标价落在哪个池", cp: "Auto = 设置页 Cursor Models。API = Other Models。Grok Bot 的请求是 Grok，算进 Auto。",
+    ht: "任务用量标价 Top", ct: "纵轴：任务。横轴：标价（USD）。图标：IDE / Grok Bot / Cloud Agent。",
+    hpr: "标价落在哪类产品", htbl: "模型",
+    th1: "池", th2: "模型", th3: "标价", th4: "请求",
+    src: "来源：cursor.com dashboard 用量事件 · 示例数据",
+  },
+};
+function apply(lang) {
+  const t = COPY[lang];
+  title.textContent = t.title; sub.textContent = t.sub;
+  s1.textContent = t.s1; s2.textContent = t.s2; s3.textContent = t.s3; s4.textContent = t.s4;
+  t1.textContent = t.t1; t2.textContent = t.t2; t3.textContent = t.t3;
+  note.textContent = t.note;
+  document.getElementById("h-pool").textContent = t.hp;
+  document.getElementById("c-pool").textContent = t.cp;
+  document.getElementById("h-top").textContent = t.ht;
+  document.getElementById("c-top").textContent = t.ct;
+  document.getElementById("h-prod").textContent = t.hpr;
+  document.getElementById("h-tbl").textContent = t.htbl;
+  th1.textContent = t.th1; th2.textContent = t.th2; th3.textContent = t.th3; th4.textContent = t.th4;
+  src.textContent = t.src;
+  en.className = lang === "en" ? "on" : "";
+  zh.className = lang === "zh" ? "on" : "";
+  document.documentElement.lang = lang;
+}
+en.onclick = () => apply("en");
+zh.onclick = () => apply("zh");
+</script>
+</body>
+</html>
