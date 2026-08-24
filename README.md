@@ -41,6 +41,8 @@ ln -sfn ~/.agents/skills/cursor-usage ~/.codex/skills/cursor-usage
 
 In Cursor, invoke **`/cursor-usage`**.
 
+Listed on [agentskill.sh](https://agentskill.sh/@chocolatemale/cursor-usage).
+
 ## What it fetches
 
 ```mermaid
