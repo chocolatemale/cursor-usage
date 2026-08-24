@@ -11,13 +11,16 @@ It answers three different questions without mixing them up:
 The canvas report defaults to **English** and has an **EN | 中文** toggle.
 
 <p align="center">
+  <img src="docs/screenshots/report-overview.png" alt="Quota bars, list-price stats, Auto vs API, Grok Bot weekly pool" width="920" />
+</p>
+<p align="center">
   <img src="docs/screenshots/report-en.png" alt="Stacked list price by chat and model" width="920" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/report-zh.png" alt="Per-model table and product split" width="920" />
+  <img src="docs/screenshots/report-zh.png" alt="Per-model table, product split, and task detail" width="920" />
 </p>
 
-First shot: each chat stacked by model, with a hover on one segment. Second: Auto/API model table plus IDE / Grok Bot / Cloud. Sample data.
+Three stills, sample data. Quota bars match Settings. Stacked bars split each chat by model. Table plus pie split Auto/API and IDE / Grok Bot / Cloud. Detail rows keep tokens and the mix.
 
 ## Install
 
@@ -77,7 +80,7 @@ The agent writes `~/.cursor/projects/<workspace>/canvases/cursor-usage.canvas.ts
 - Language toggle via `useCanvasState("lang", "en")`
 - Chat titles stay in their original language
 
-Interactive mock: [docs/preview.html](docs/preview.html). Product shots: [docs/shot.html](docs/shot.html) (stacked chats) and [docs/shot-models.html](docs/shot-models.html) (model table + product split).
+Interactive mock: [docs/preview.html](docs/preview.html). Product shots: [overview](docs/shot-overview.html), [stacked chats](docs/shot.html), [models and detail](docs/shot-models.html).
 
 ## Privacy
 
